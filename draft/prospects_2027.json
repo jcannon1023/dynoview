@@ -70,7 +70,8 @@
    "Sam Leavitt",
    "Austin Simmons",
    "Patrick Overmyer",
-   "Willie Rodriguez"
+   "Willie Rodriguez",
+   "DeSean Bishop"
   ],
   "1qb": [
    "Jeremiah Smith",
@@ -139,7 +140,8 @@
    "Sam Leavitt",
    "Austin Simmons",
    "Patrick Overmyer",
-   "Willie Rodriguez"
+   "Willie Rodriguez",
+   "DeSean Bishop"
   ]
  },
  "players": [
@@ -611,6 +613,13 @@
    "school": "Kentucky",
    "dob": "",
    "espn_id": "5136838"
+  },
+  {
+   "name": "DeSean Bishop",
+   "pos": "RB",
+   "school": "Tennessee",
+   "dob": "",
+   "espn_id": "4921108"
   }
  ],
  "start_unranked": [
@@ -620,6 +629,7 @@
   "Sam Leavitt",
   "Austin Simmons",
   "Patrick Overmyer",
-  "Willie Rodriguez"
+  "Willie Rodriguez",
+  "DeSean Bishop"
  ]
 }
