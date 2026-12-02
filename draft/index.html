@@ -48,6 +48,9 @@ header.bar{display:flex;align-items:center;justify-content:space-between;gap:16p
 .chipbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink)}
 .tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
 .tier-h{user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tgrip{color:var(--muted);cursor:grab;font-size:15px;padding:0 4px;touch-action:none;user-select:none}
+.tgrip:hover{color:var(--ink)}
+.tier-h > .tgrip + h3{margin-right:auto}
 .tier-h h3{font:800 18px/1 var(--f-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
 .tier-h h3 small{font:600 12px/1 var(--f-body);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
 .tier-h .x{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px}
@@ -276,7 +279,7 @@ function render(){
   const firstPick = picks.find(p => p.overall)?.overall;
   const q = st.q.toLowerCase();
   let rank = 0;
-  $("board").innerHTML = tiers.map((t, ti) => `<section class="tier"><div class="tier-h"><h3>Tier ${ti + 1}<small>${t.length} player${t.length === 1 ? "" : "s"}</small></h3>${!t.length ? `<button type="button" class="x" data-remove="${ti}" title="Remove this empty tier">Remove</button>` : ti ? `<button type="button" class="x" data-merge="${ti}" title="Move these players into the tier above (nobody is removed)">Merge up</button>` : ""}</div>
+  $("board").innerHTML = tiers.map((t, ti) => `<section class="tier" data-ti="${ti}"><div class="tier-h"><span class="tgrip" title="Drag to move this whole tier" aria-hidden="true">⋮⋮</span><h3>Tier ${ti + 1}<small>${t.length} player${t.length === 1 ? "" : "s"}</small></h3>${!t.length ? `<button type="button" class="x" data-remove="${ti}" title="Remove this empty tier">Remove</button>` : ti ? `<button type="button" class="x" data-merge="${ti}" title="Move these players into the tier above (nobody is removed)">Merge up</button>` : ""}</div>
     <div class="list" data-tier="${ti}">${t.length ? "" : `<div class="empty">Empty tier: drag players here</div>`}${t.map((n, i) => { rank++; const p = PL[n]; const hide = q && !(n.toLowerCase().includes(q) || (p.school || "").toLowerCase().includes(q));
       const gone = st.dim && st.view === "ALL" && firstPick && rank < firstPick; const ring = ringAt[rank];
       return `<div class="row${ring ? " ring" : ""}${gone ? " gone" : ""}" data-name="${esc(n)}"${hide ? " hidden" : ""}><span class="grip" aria-hidden="true">⋮⋮</span><span class="rk">${rank}</span><span class="pos ${p.pos}">${p.pos}</span><span class="who"><b>${esc(n)}</b><span class="s">${esc(p.school)}</span></span><span class="meta">${i < t.length - 1 ? `<button type="button" class="splitb" data-split="${esc(n)}" title="Start a new tier after ${esc(n)}">New tier below</button>` : ""}${(ring || []).map(l => `<span class="pk" title="Your ${l} lands on this spot of your board">${l}</span>`).join("")}<span>${fmtAge(p.age)}</span></span>${st.open.has(n) ? detail(p) : ""}</div>`; }).join("")}</div></section>`).join("") + `<button type="button" class="addtier" id="addtier">+ Add an empty tier</button>
@@ -284,8 +287,16 @@ function render(){
     <div class="list" data-unr="1">${unr.length ? "" : `<div class="empty">Drop players here that you haven't decided on</div>`}${unr.map(n => { const p = PL[n]; const hide = q && !(n.toLowerCase().includes(q) || (p.school || "").toLowerCase().includes(q));
       return `<div class="row" data-name="${esc(n)}"${hide ? " hidden" : ""}><span class="grip" aria-hidden="true">⋮⋮</span><span class="rk">–</span><span class="pos ${p.pos}">${p.pos}</span><span class="who"><b>${esc(n)}</b><span class="s">${esc(p.school)}</span></span><span class="meta"><span>${fmtAge(p.age)}</span></span>${st.open.has(n) ? detail(p) : ""}</div>`; }).join("")}</div></section>`;
   document.querySelectorAll(".list").forEach(el => new Sortable(el, { group: "board", animation: 120, handle: ".grip", ghostClass: "ghost", filter: ".empty", onEnd: commit }));
+  // whole tiers move by their header handle; Unranked always stays at the bottom
+  new Sortable($("board"), { animation: 150, handle: ".tgrip", draggable: ".tier:not(.unr)", ghostClass: "ghost", onEnd: moveTiers });
   renderSide(picks);
   $("foot").innerHTML = `Stats from ESPN, updated ${new Date(DD.generated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}. Dominator = share of team receiving yards and TDs (scrimmage yards and TDs for RBs); breakout = first season at 20% or more. Ages are on NFL draft day (${DD.draft_day}). Each tab keeps its own board, saved in this browser; Export backs up all of them.`;
+}
+function moveTiers(ev){
+  if (ev.oldIndex === ev.newIndex) return;
+  const { tiers, unr } = parts(board());
+  const order = [...document.querySelectorAll("#board > .tier[data-ti]")].map(el => +el.dataset.ti);
+  save(flat(order.map(i => tiers[i]), unr)); render();
 }
 function commit(){
   const names = l => [...l.querySelectorAll(".row")].map(r => r.dataset.name);
@@ -299,7 +310,7 @@ function renderSide(picks){
     ${picks.length ? picks.map(pk => `<div class="mypk"><div class="n">${pk.label}</div><div class="t">Round ${pk.rd}${pk.overall ? `, pick ${pk.overall} overall` : ""}${pk.from ? ` · via ${esc(pk.from)}` : ""}</div></div>`).join("") : `<div class="note">No ${DD.class} picks right now.</div>`}
     <div class="note">Projected from ${basis}. On the All tab, a gold ring marks the player sitting at each of your pick numbers on your board.</div></section>
     <section class="card"><div class="card-h"><h3>Board</h3><small>each tab saves separately</small></div>
-    <div class="note">Drag a player by the ⋮⋮ handle. Players you haven&#39;t decided on go in <b>Unranked</b> at the bottom; new prospects land there too. Hover a player and click <b>New tier below</b> to split a tier there, or add an empty tier at the bottom and drag players into it. <b>Merge up</b> moves a tier's players into the tier above; nobody is ever removed, and Undo reverses any change.</div>
+    <div class="note">Drag a player by the ⋮⋮ handle, or drag a whole tier by the ⋮⋮ next to its name (tiers renumber themselves). Players you haven&#39;t decided on go in <b>Unranked</b> at the bottom; new prospects land there too. Hover a player and click <b>New tier below</b> to split a tier there, or add an empty tier at the bottom and drag players into it. <b>Merge up</b> moves a tier's players into the tier above; nobody is ever removed, and Undo reverses any change.</div>
     <div class="btns"><button type="button" id="copytxt">Copy as text</button><button type="button" id="pastetxt">Paste text</button><button type="button" id="exp">Export file</button><button type="button" id="imp">Import file</button><button type="button" id="reset">Reset this tab</button></div></section>`;
 }
 
