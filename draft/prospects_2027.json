@@ -72,7 +72,9 @@
    "Patrick Overmyer",
    "Willie Rodriguez",
    "DeSean Bishop",
-   "Aiden Flora"
+   "Aiden Flora",
+   "Braden Pegan",
+   "Carlos Hernandez"
   ],
   "1qb": [
    "Jeremiah Smith",
@@ -143,7 +145,9 @@
    "Patrick Overmyer",
    "Willie Rodriguez",
    "DeSean Bishop",
-   "Aiden Flora"
+   "Aiden Flora",
+   "Braden Pegan",
+   "Carlos Hernandez"
   ]
  },
  "players": [
@@ -629,6 +633,20 @@
    "school": "Iowa State",
    "dob": "",
    "espn_id": "5219258"
+  },
+  {
+   "name": "Braden Pegan",
+   "pos": "WR",
+   "school": "Utah",
+   "dob": "",
+   "espn_id": "4869422"
+  },
+  {
+   "name": "Carlos Hernandez",
+   "pos": "WR",
+   "school": "Wake Forest",
+   "dob": "",
+   "espn_id": "5153074"
   }
  ],
  "start_unranked": [
@@ -640,6 +658,8 @@
   "Patrick Overmyer",
   "Willie Rodriguez",
   "DeSean Bishop",
-  "Aiden Flora"
+  "Aiden Flora",
+  "Braden Pegan",
+  "Carlos Hernandez"
  ]
 }
