@@ -5,7 +5,6 @@
  "default_order": {
   "sf": [
    "Jeremiah Smith",
-   "Dante Moore",
    "Trinidad Chambliss",
    "Cam Coleman",
    "Darian Mensah",
@@ -27,9 +26,7 @@
    "Antwan Raymond",
    "Jayden Maiava",
    "LJ Martin",
-   "LaNorris Sellers",
    "Conner Weigman",
-   "Julian Sayin",
    "Isaiah Sategna III",
    "Omarion Miller",
    "Cameron Dickey",
@@ -48,7 +45,6 @@
    "Eugene Wilson III",
    "Brendan Sorsby",
    "Isaac Brown",
-   "Nico Iamaleava",
    "Hollywood Smothers",
    "Rocky Beers",
    "Wyatt Young",
@@ -57,11 +53,8 @@
    "Junior Sherrill",
    "Nyck Harbor",
    "Justice Haynes",
-   "Fluff Bothwell",
    "Luke Reynolds",
-   "Benjamin Brahmer",
    "Dorian Thomas",
-   "Luke Hasz",
    "Turbo Richard",
    "Luke Dehnicke",
    "Dylan Riley",
@@ -89,7 +82,6 @@
    "Reed Harris",
    "Ahmad Hardy",
    "Ryan Coleman-Williams",
-   "Dante Moore",
    "Trinidad Chambliss",
    "Bryant Wesco Jr.",
    "Mark Fletcher Jr.",
@@ -115,12 +107,10 @@
    "Jayden Maiava",
    "Cam Cook",
    "Terrance Carter Jr.",
-   "LaNorris Sellers",
    "Conner Weigman",
    "Eugene Wilson III",
    "Isaac Brown",
    "Hollywood Smothers",
-   "Julian Sayin",
    "Rocky Beers",
    "Wyatt Young",
    "Jackson Harris",
@@ -128,15 +118,11 @@
    "Junior Sherrill",
    "Nyck Harbor",
    "Justice Haynes",
-   "Fluff Bothwell",
    "Luke Reynolds",
-   "Benjamin Brahmer",
    "Dorian Thomas",
-   "Luke Hasz",
    "Turbo Richard",
    "Luke Dehnicke",
    "Brendan Sorsby",
-   "Nico Iamaleava",
    "Dylan Riley",
    "Wayshawn Parker",
    "Jamal Roberts",
@@ -157,13 +143,6 @@
    "school": "Ohio State",
    "dob": "2005-11-29",
    "espn_id": "5079720"
-  },
-  {
-   "name": "Dante Moore",
-   "pos": "QB",
-   "school": "Oregon",
-   "dob": "2005-05-24",
-   "espn_id": "4870921"
   },
   {
    "name": "Trinidad Chambliss",
@@ -313,20 +292,6 @@
    "espn_id": "4918126"
   },
   {
-   "name": "LaNorris Sellers",
-   "pos": "QB",
-   "school": "South Carolina",
-   "dob": "2005-06-23",
-   "espn_id": "4875127"
-  },
-  {
-   "name": "Julian Sayin",
-   "pos": "QB",
-   "school": "Ohio State",
-   "dob": "2005-07-22",
-   "espn_id": "5079712"
-  },
-  {
    "name": "Isaiah Sategna III",
    "pos": "WR",
    "school": "Oklahoma",
@@ -453,13 +418,6 @@
    "espn_id": "5079349"
   },
   {
-   "name": "Nico Iamaleava",
-   "pos": "QB",
-   "school": "UCLA",
-   "dob": "2004-09-02",
-   "espn_id": "4870799"
-  },
-  {
    "name": "Hollywood Smothers",
    "pos": "RB",
    "school": "Texas",
@@ -495,13 +453,6 @@
    "espn_id": "4870760"
   },
   {
-   "name": "Fluff Bothwell",
-   "pos": "RB",
-   "school": "Mississippi State",
-   "dob": "",
-   "espn_id": "5220197"
-  },
-  {
    "name": "Luke Reynolds",
    "pos": "TE",
    "school": "Virginia Tech",
@@ -509,25 +460,11 @@
    "espn_id": "5138451"
   },
   {
-   "name": "Benjamin Brahmer",
-   "pos": "TE",
-   "school": "Penn State",
-   "dob": "",
-   "espn_id": "4870608"
-  },
-  {
    "name": "Dorian Thomas",
    "pos": "TE",
    "school": "California",
    "dob": "",
    "espn_id": "4908552"
-  },
-  {
-   "name": "Luke Hasz",
-   "pos": "TE",
-   "school": "Ole Miss",
-   "dob": "2004-04-19",
-   "espn_id": "4870797"
   },
   {
    "name": "Turbo Richard",
@@ -661,5 +598,14 @@
   "Aiden Flora",
   "Braden Pegan",
   "Carlos Hernandez"
- ]
+ ],
+ "returned_to_school": {
+  "Dante Moore": "Oregon, Dec 15",
+  "LaNorris Sellers": "South Carolina, Dec 14",
+  "Julian Sayin": "Ohio State, Dec 13",
+  "Nico Iamaleava": "UCLA, Oct 29",
+  "Benjamin Brahmer": "Penn State, Nov 17",
+  "Fluff Bothwell": "Mississippi State, Nov 18",
+  "Luke Hasz": "Ole Miss, Dec 1"
+ }
 }
