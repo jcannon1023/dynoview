@@ -161,7 +161,7 @@ const LEAGUES = { sh: { fmt: "1qb", skin: "rex", file: "../data.json", name: "Sh
 const VIEWS = ["ALL", "QB", "RB", "WR", "TE"];
 const st = { lg: store.get("dd_league") || "sh", view: "ALL", q: "", open: new Set(), dim: false };
 const TIER_SIZES = { ALL: [1, 3, 4, 5, 5, 6, 6, 8, 8, 10], POS: [1, 2, 3, 3, 4, 4, 5, 6] };
-const BRK = "|", SHF = "^", UNR = "~";   // BRK = tier break; SHF = start of "Studied, not ranking" (below the tiers); UNR = start of Unranked (always last)
+const BRK = "|", SHF = "^", UNR = "~";   // BRK = tier break; SHF = start of the Watchlist (below the tiers); UNR = start of Unranked (always last)
 const undo = {};   // per board: earlier versions, newest last (this visit only)
 
 /* ---------- grading: what counts as good, average or poor ---------- */
@@ -189,7 +189,7 @@ function board(view = st.view){
   const pool = poolFor(view), have = new Set(pool);
   b = b.filter(n => n === BRK || n === SHF || n === UNR || have.has(n));           // drop players no longer in the class
   if (!b.includes(UNR)) b.push(UNR);                                   // boards saved before Unranked existed
-  if (!b.includes(SHF)) b.splice(b.indexOf(UNR), 0, SHF);             // boards saved before the Studied section existed
+  if (!b.includes(SHF)) b.splice(b.indexOf(UNR), 0, SHF);             // boards saved before the Watchlist existed
   const seen = new Set(b); const added = pool.filter(n => !seen.has(n));
   if (added.length) b.push(...added);                                  // new prospects land in Unranked
   while (b[0] === BRK) b.shift();
@@ -254,7 +254,7 @@ function render(){
     <div class="list" data-tier="${ti}">${t.length ? "" : `<div class="empty">Empty tier: drag players here</div>`}${t.map((n, i) => { rank++; const p = PL[n]; const hide = q && !(n.toLowerCase().includes(q) || (p.school || "").toLowerCase().includes(q));
       const gone = st.dim && st.view === "ALL" && firstPick && rank < firstPick; const ring = ringAt[rank];
       return `<div class="row${ring ? " ring" : ""}${gone ? " gone" : ""}" data-name="${esc(n)}"${hide ? " hidden" : ""}><span class="grip" aria-hidden="true">⋮⋮</span><span class="rk">${rank}</span><span class="pos ${p.pos}">${p.pos}</span><span class="who"><b>${esc(n)}</b><span class="s">${esc(p.school)}</span></span><span class="meta">${i < t.length - 1 ? `<button type="button" class="splitb" data-split="${esc(n)}" title="Start a new tier after ${esc(n)}">New tier below</button>` : ""}${(ring || []).map(l => `<span class="pk" title="Your ${l} lands on this spot of your board">${l}</span>`).join("")}<span>${fmtAge(p.age)}</span></span>${st.open.has(n) ? detail(p) : ""}</div>`; }).join("")}</div></section>`).join("") + `<button type="button" class="addtier" id="addtier">+ Add an empty tier</button>
-    <section class="tier unr shf"><div class="tier-h"><h3>Studied, not ranking<small>${shelf.length} player${shelf.length === 1 ? "" : "s"}</small></h3><p>Players you know but don't need in your ranked order.</p></div>
+    <section class="tier unr shf"><div class="tier-h"><h3>Watchlist<small>${shelf.length} player${shelf.length === 1 ? "" : "s"}</small></h3><p>Players you know but don't need in your ranked order.</p></div>
     <div class="list" data-shelf="1">${shelf.length ? "" : `<div class="empty">Drop players here you've studied but don't want to rank</div>`}${shelf.map(n => { const p = PL[n]; const hide = q && !(n.toLowerCase().includes(q) || (p.school || "").toLowerCase().includes(q));
       return `<div class="row" data-name="${esc(n)}"${hide ? " hidden" : ""}><span class="grip" aria-hidden="true">⋮⋮</span><span class="rk">–</span><span class="pos ${p.pos}">${p.pos}</span><span class="who"><b>${esc(n)}</b><span class="s">${esc(p.school)}</span></span><span class="meta"><span>${fmtAge(p.age)}</span></span>${st.open.has(n) ? detail(p) : ""}</div>`; }).join("")}</div></section>
     <section class="tier unr"><div class="tier-h"><h3>Unranked<small>${unr.length} player${unr.length === 1 ? "" : "s"}</small></h3><p>Not decided yet. Drag players in or out any time.</p></div>
@@ -284,7 +284,7 @@ function renderSide(picks){
     ${picks.length ? picks.map(pk => `<div class="mypk"><div class="n">${pk.label}</div><div class="t">Round ${pk.rd}${pk.overall ? `, pick ${pk.overall} overall` : ""}${pk.from ? ` · via ${esc(pk.from)}` : ""}</div></div>`).join("") : `<div class="note">No ${DD.class} picks right now.</div>`}
     <div class="note">Projected from ${basis}. On the All tab, a gold ring marks the player sitting at each of your pick numbers on your board.</div></section>
     <section class="card"><div class="card-h"><h3>Board</h3><small>each tab saves separately</small></div>
-    <div class="note">Drag a player by the ⋮⋮ handle, or drag a whole tier by the ⋮⋮ next to its name (tiers renumber themselves). Players you&#39;ve studied but don&#39;t want to rank go in <b>Studied, not ranking</b> below the tiers. Players you haven&#39;t decided on go in <b>Unranked</b> at the bottom; new prospects land there too. Hover a player and click <b>New tier below</b> to split a tier there, or add an empty tier at the bottom and drag players into it. <b>Merge up</b> moves a tier's players into the tier above; nobody is ever removed, and Undo reverses any change.</div>
+    <div class="note">Drag a player by the ⋮⋮ handle, or drag a whole tier by the ⋮⋮ next to its name (tiers renumber themselves). Players you&#39;ve studied but don&#39;t want to rank go in the <b>Watchlist</b> below the tiers. Players you haven&#39;t decided on go in <b>Unranked</b> at the bottom; new prospects land there too. Hover a player and click <b>New tier below</b> to split a tier there, or add an empty tier at the bottom and drag players into it. <b>Merge up</b> moves a tier's players into the tier above; nobody is ever removed, and Undo reverses any change.</div>
     <div class="btns"><button type="button" id="copytxt">Copy as text</button><button type="button" id="pastetxt">Paste text</button><button type="button" id="exp">Export file</button><button type="button" id="imp">Import file</button><button type="button" id="reset">Reset this tab</button></div></section>`;
 }
 
