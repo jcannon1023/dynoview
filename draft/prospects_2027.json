@@ -27,26 +27,19 @@
    "Jayden Maiava",
    "LJ Martin",
    "Conner Weigman",
-   "Isaiah Sategna III",
    "Omarion Miller",
-   "Cameron Dickey",
    "Mario Craver",
    "Duce Robinson",
    "Raleek Brown",
    "Deuce Alexander",
-   "TJ Moore",
    "Wayne Knight",
    "DJ Vonnahme",
    "Amare Thomas",
    "Nate Frazier",
    "Ryan Wingo",
-   "Cam Cook",
-   "Terrance Carter Jr.",
-   "Eugene Wilson III",
    "Brendan Sorsby",
    "Isaac Brown",
    "Hollywood Smothers",
-   "Rocky Beers",
    "Wyatt Young",
    "Jackson Harris",
    "Emmett Mosley V",
@@ -54,18 +47,14 @@
    "Nyck Harbor",
    "Justice Haynes",
    "Luke Reynolds",
-   "Dorian Thomas",
    "Turbo Richard",
-   "Luke Dehnicke",
    "Dylan Riley",
    "Wayshawn Parker",
    "Jamal Roberts",
-   "Sam Leavitt",
    "Austin Simmons",
    "Patrick Overmyer",
    "Willie Rodriguez",
    "DeSean Bishop",
-   "Aiden Flora",
    "Braden Pegan",
    "Carlos Hernandez",
    "Collin Dixon",
@@ -91,29 +80,22 @@
    "Antwan Raymond",
    "LJ Martin",
    "Arch Manning",
-   "Isaiah Sategna III",
    "Omarion Miller",
-   "Cameron Dickey",
    "Drew Mestemaker",
    "CJ Carr",
    "Mario Craver",
    "Duce Robinson",
    "Raleek Brown",
    "Deuce Alexander",
-   "TJ Moore",
    "Wayne Knight",
    "DJ Vonnahme",
    "Amare Thomas",
    "Nate Frazier",
    "Ryan Wingo",
    "Jayden Maiava",
-   "Cam Cook",
-   "Terrance Carter Jr.",
    "Conner Weigman",
-   "Eugene Wilson III",
    "Isaac Brown",
    "Hollywood Smothers",
-   "Rocky Beers",
    "Wyatt Young",
    "Jackson Harris",
    "Emmett Mosley V",
@@ -121,19 +103,15 @@
    "Nyck Harbor",
    "Justice Haynes",
    "Luke Reynolds",
-   "Dorian Thomas",
    "Turbo Richard",
-   "Luke Dehnicke",
    "Brendan Sorsby",
    "Dylan Riley",
    "Wayshawn Parker",
    "Jamal Roberts",
-   "Sam Leavitt",
    "Austin Simmons",
    "Patrick Overmyer",
    "Willie Rodriguez",
    "DeSean Bishop",
-   "Aiden Flora",
    "Braden Pegan",
    "Carlos Hernandez",
    "Collin Dixon",
@@ -296,25 +274,11 @@
    "espn_id": "4918126"
   },
   {
-   "name": "Isaiah Sategna III",
-   "pos": "WR",
-   "school": "Oklahoma",
-   "dob": "2003-07-11",
-   "espn_id": "5080703"
-  },
-  {
    "name": "Omarion Miller",
    "pos": "WR",
    "school": "Arizona State",
    "dob": "2004-12-20",
    "espn_id": "4870850"
-  },
-  {
-   "name": "Cameron Dickey",
-   "pos": "RB",
-   "school": "Texas Tech",
-   "dob": "2005-11-04",
-   "espn_id": "5193580"
   },
   {
    "name": "Mario Craver",
@@ -343,13 +307,6 @@
    "school": "Ole Miss",
    "dob": "2005-07-27",
    "espn_id": "5152158"
-  },
-  {
-   "name": "TJ Moore",
-   "pos": "WR",
-   "school": "Clemson",
-   "dob": "2006-04-14",
-   "espn_id": "5218753"
   },
   {
    "name": "Wayne Knight",
@@ -387,27 +344,6 @@
    "espn_id": "5218633"
   },
   {
-   "name": "Cam Cook",
-   "pos": "RB",
-   "school": "West Virginia",
-   "dob": "",
-   "espn_id": "4918103"
-  },
-  {
-   "name": "Terrance Carter Jr.",
-   "pos": "TE",
-   "school": "Texas Tech",
-   "dob": "",
-   "espn_id": "4867887"
-  },
-  {
-   "name": "Eugene Wilson III",
-   "pos": "WR",
-   "school": "LSU",
-   "dob": "2004-12-16",
-   "espn_id": "4921154"
-  },
-  {
    "name": "Brendan Sorsby",
    "pos": "QB",
    "school": "Texas Tech",
@@ -427,13 +363,6 @@
    "school": "Texas",
    "dob": "2005-02-03",
    "espn_id": "4871053"
-  },
-  {
-   "name": "Rocky Beers",
-   "pos": "TE",
-   "school": "Oklahoma",
-   "dob": "",
-   "espn_id": "4907786"
   },
   {
    "name": "Wyatt Young",
@@ -464,25 +393,11 @@
    "espn_id": "5138451"
   },
   {
-   "name": "Dorian Thomas",
-   "pos": "TE",
-   "school": "California",
-   "dob": "",
-   "espn_id": "4908552"
-  },
-  {
    "name": "Turbo Richard",
    "pos": "RB",
    "school": "Indiana",
    "dob": "",
    "espn_id": "5146724"
-  },
-  {
-   "name": "Luke Dehnicke",
-   "pos": "TE",
-   "school": "Northwestern",
-   "dob": "",
-   "espn_id": "5328488"
   },
   {
    "name": "Conner Weigman",
@@ -534,13 +449,6 @@
    "espn_id": "4921116"
   },
   {
-   "name": "Sam Leavitt",
-   "pos": "QB",
-   "school": "LSU",
-   "dob": "",
-   "espn_id": "5078810"
-  },
-  {
    "name": "Austin Simmons",
    "pos": "QB",
    "school": "Missouri",
@@ -567,13 +475,6 @@
    "school": "Tennessee",
    "dob": "",
    "espn_id": "4921108"
-  },
-  {
-   "name": "Aiden Flora",
-   "pos": "RB",
-   "school": "Iowa State",
-   "dob": "",
-   "espn_id": "5219258"
   },
   {
    "name": "Braden Pegan",
@@ -608,12 +509,10 @@
   "Dylan Riley",
   "Wayshawn Parker",
   "Jamal Roberts",
-  "Sam Leavitt",
   "Austin Simmons",
   "Patrick Overmyer",
   "Willie Rodriguez",
   "DeSean Bishop",
-  "Aiden Flora",
   "Braden Pegan",
   "Carlos Hernandez",
   "Collin Dixon",
