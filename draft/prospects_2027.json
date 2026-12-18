@@ -67,7 +67,9 @@
    "DeSean Bishop",
    "Aiden Flora",
    "Braden Pegan",
-   "Carlos Hernandez"
+   "Carlos Hernandez",
+   "Collin Dixon",
+   "Chase Sowell"
   ],
   "1qb": [
    "Jeremiah Smith",
@@ -133,7 +135,9 @@
    "DeSean Bishop",
    "Aiden Flora",
    "Braden Pegan",
-   "Carlos Hernandez"
+   "Carlos Hernandez",
+   "Collin Dixon",
+   "Chase Sowell"
   ]
  },
  "players": [
@@ -584,6 +588,20 @@
    "school": "Wake Forest",
    "dob": "",
    "espn_id": "5153074"
+  },
+  {
+   "name": "Collin Dixon",
+   "pos": "WR",
+   "school": "Illinois",
+   "dob": "",
+   "espn_id": "4923226"
+  },
+  {
+   "name": "Chase Sowell",
+   "pos": "WR",
+   "school": "Penn State",
+   "dob": "",
+   "espn_id": "4912067"
   }
  ],
  "start_unranked": [
@@ -597,7 +615,9 @@
   "DeSean Bishop",
   "Aiden Flora",
   "Braden Pegan",
-  "Carlos Hernandez"
+  "Carlos Hernandez",
+  "Collin Dixon",
+  "Chase Sowell"
  ],
  "returned_to_school": {
   "Dante Moore": "Oregon, Dec 15",
