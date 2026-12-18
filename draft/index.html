@@ -353,7 +353,10 @@ document.addEventListener("click", e => {
   const row = e.target.closest(".row"); if (row && !e.target.closest(".grip") && !e.target.closest(".detail") && !e.target.closest("button")) { const n = row.dataset.name; st.open.has(n) ? st.open.delete(n) : st.open.add(n); render(); }
 });
 $("q").addEventListener("input", e => { st.q = e.target.value.trim(); render(); });
-function allBoards(){ const boards = {}; for (const lg of Object.keys(LEAGUES)) for (const v of VIEWS) { const b = store.get(`dd_board_${DD.class}_${lg}_${v}`); if (b) boards[`${lg}_${v}`] = b; } return boards; }
+// players taken out of the class (back to school, cut from the list) are dropped from saved boards too, not just hidden
+const inClass = n => n === BRK || n === SHF || n === UNR || !!P()[n];
+function allBoards(){ const boards = {}; for (const lg of Object.keys(LEAGUES)) for (const v of VIEWS) { const b = store.get(`dd_board_${DD.class}_${lg}_${v}`); if (Array.isArray(b)) boards[`${lg}_${v}`] = b.filter(inClass); } return boards; }
+function pruneSaved(){ for (const lg of Object.keys(LEAGUES)) for (const v of VIEWS) { const k = `dd_board_${DD.class}_${lg}_${v}`, b = store.get(k); if (Array.isArray(b) && b.some(n => !inClass(n))) store.set(k, b.filter(inClass)); } }
 function loadBoards(j){ let n = 0; for (const [k, b] of Object.entries(j.boards || {})) if (Array.isArray(b)) { putBoard(`dd_board_${j.class || DD.class}_${k}`, b); n++; } return n; }
 function showText(html){ let el = $("txt"); if (!el) { el = document.createElement("div"); el.id = "txt"; el.className = "txt"; document.querySelector(".side .btns").after(el); } el.innerHTML = html; }
 /* ---------- sync across devices: boards saved to a private GitHub gist ---------- */
@@ -455,8 +458,8 @@ async function boot(){
   try { if (!DD) DD = await (await fetch("data.json", { cache: "no-store" })).json(); } catch (e) {}
   for (const k of ["sh", "fn"]) { try { if (!LG[k]) LG[k] = await (await fetch(LEAGUES[k].file, { cache: "no-store" })).json(); } catch (e) {} }
   if (!DD) { $("board").innerHTML = `<p>Couldn't load the prospect list. Refresh the page.</p>`; return; }
-  render();
-  syncNow();
+  pruneSaved(); render();
+  await syncNow(); pruneSaved();
 }
 boot();
 </script>
