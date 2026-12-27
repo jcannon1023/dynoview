@@ -312,7 +312,7 @@ function commit(){
 }
 function renderSide(picks){
   const L = LG[st.lg];
-  const basis = L ? (L.draft_race.rest_basis === "playoff finish" ? "final standings and playoffs" : "current standings, with playoff teams ordered by win-now strength") : "";
+  const basis = L ? (L.draft_race.rest_basis === "playoff finish" ? "final standings and playoffs" : L.draft_race.rest_basis === "playoff bracket so far" ? "final standings and the playoff bracket so far, with games still to play projected by win-now strength" : "current standings, with playoff teams ordered by win-now strength") : "";
   $("side").innerHTML = syncCard() + `<section class="card"><div class="card-h"><h3>Your ${DD.class} picks</h3><small>${picks.length} pick${picks.length === 1 ? "" : "s"}</small></div>
     ${picks.length ? picks.map(pk => `<div class="mypk"><div class="n">${pk.label}</div><div class="t">Round ${pk.rd}${pk.overall ? `, pick ${pk.overall} overall` : ""}${pk.from ? ` · via ${esc(pk.from)}` : ""}</div></div>`).join("") : `<div class="note">No ${DD.class} picks right now.</div>`}
     <div class="note">Projected from ${basis}. On the All tab, a gold ring marks the player sitting at each of your pick numbers on your board.</div></section>

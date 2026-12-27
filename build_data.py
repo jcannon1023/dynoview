@@ -284,11 +284,15 @@ def main():
     for i, r in enumerate(rids):
         teams[r]["now_score"] = round((1 - wt_rec) * zl[i] + wt_rec * zp[i], 3)
     # Projected draft order: the draft race fills the top, then playoff teams by playoff finish (champion last).
-    # Until the playoffs finish, playoff teams are projected by win-now strength (weakest picks first).
-    finish = playoff_finish(lid) if league.get("status") in ("post_season", "complete") else {}
+    # Once the playoffs start, follow the bracket: decided games are locked in and only the games still to
+    # play are projected (stronger win-now team wins). Before that, it's all win-now strength.
     rest = [r for r in rids if r not in draft_race["order"]]
+    finish, settled = ({}, False)
+    if league.get("status") in ("post_season", "complete"):
+        finish, settled = playoff_finish(lid, {r: teams[r]["now_score"] for r in rids})
     if finish and all(r in finish for r in rest):
-        rest_order = sorted(rest, key=lambda r: -finish[r]); basis = "playoff finish"
+        rest_order = sorted(rest, key=lambda r: -finish[r])
+        basis = "playoff finish" if settled else "playoff bracket so far"
     else:
         rest_order = sorted(rest, key=lambda r: teams[r]["now_score"]); basis = "projected by win-now strength"
     proj_order = draft_race["order"] + rest_order
@@ -586,18 +590,33 @@ def main():
     print("wrote", path, os.path.getsize(path), "bytes;", len(out_ideas), "trade ideas;", len(hist["seasons"]), "seasons of history")
 
 
-def playoff_finish(lid):
-    """{roster_id: final place} from the winners bracket (1 = champion); empty if not decided yet."""
+def playoff_finish(lid, strength):
+    """({roster_id: place}, settled) from the winners bracket (1 = champion).
+
+    Finished games count as played; for the rest, the stronger team is projected to win. So a team that
+    lost in round 1 can only land in the 5th-place game, however good its roster is.
+    settled is True once every placement game has a real result."""
     try:
         wb = sl(f"/league/{lid}/winners_bracket") or []
     except Exception:
-        return {}
-    place = {}
-    for m in wb:
-        p = m.get("p")
-        if p and m.get("w") and m.get("l"):
-            place[m["w"]] = p; place[m["l"]] = p + 1
-    return place
+        return {}, False
+    place, res, settled = {}, {}, True
+    for m in sorted(wb, key=lambda m: (m["r"], m["m"])):
+        def side(k):
+            if m.get(k): return m[k]
+            src = m.get(k + "_from") or {}
+            for wl in ("w", "l"):
+                if wl in src: return res.get(src[wl], {}).get(wl)
+        w, l = m.get("w"), m.get("l")
+        if not (w and l):
+            t1, t2 = side("t1"), side("t2")
+            if not (t1 and t2): return {}, False
+            w, l = (t1, t2) if strength.get(t1, 0) >= strength.get(t2, 0) else (t2, t1)
+            if m.get("p"): settled = False
+        res[m["m"]] = {"w": w, "l": l}
+        if m.get("p"):
+            place[w] = m["p"]; place[l] = m["p"] + 1
+    return place, settled and bool(place)
 
 
 def build_history(lid, teams_now, players, nfl):
