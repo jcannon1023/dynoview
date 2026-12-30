@@ -27,13 +27,10 @@
    "Jayden Maiava",
    "LJ Martin",
    "Conner Weigman",
-   "Omarion Miller",
-   "Mario Craver",
    "Duce Robinson",
    "Raleek Brown",
    "Deuce Alexander",
    "Wayne Knight",
-   "DJ Vonnahme",
    "Amare Thomas",
    "Nate Frazier",
    "Ryan Wingo",
@@ -80,15 +77,12 @@
    "Antwan Raymond",
    "LJ Martin",
    "Arch Manning",
-   "Omarion Miller",
    "Drew Mestemaker",
    "CJ Carr",
-   "Mario Craver",
    "Duce Robinson",
    "Raleek Brown",
    "Deuce Alexander",
    "Wayne Knight",
-   "DJ Vonnahme",
    "Amare Thomas",
    "Nate Frazier",
    "Ryan Wingo",
@@ -274,20 +268,6 @@
    "espn_id": "4918126"
   },
   {
-   "name": "Omarion Miller",
-   "pos": "WR",
-   "school": "Arizona State",
-   "dob": "2004-12-20",
-   "espn_id": "4870850"
-  },
-  {
-   "name": "Mario Craver",
-   "pos": "WR",
-   "school": "Texas A&M",
-   "dob": "2006-01-09",
-   "espn_id": "5079345"
-  },
-  {
    "name": "Duce Robinson",
    "pos": "WR",
    "school": "Florida State",
@@ -314,13 +294,6 @@
    "school": "UCLA",
    "dob": "",
    "espn_id": "4912342"
-  },
-  {
-   "name": "DJ Vonnahme",
-   "pos": "TE",
-   "school": "Iowa",
-   "dob": "2006-02-02",
-   "espn_id": "5218931"
   },
   {
    "name": "Amare Thomas",
@@ -525,6 +498,9 @@
   "Nico Iamaleava": "UCLA, Oct 29",
   "Benjamin Brahmer": "Penn State, Nov 17",
   "Fluff Bothwell": "Mississippi State, Nov 18",
-  "Luke Hasz": "Ole Miss, Dec 1"
+  "Luke Hasz": "Ole Miss, Dec 1",
+  "DJ Vonnahme": "Iowa, Dec 22",
+  "Mario Craver": "Texas A&M, transfer portal, Dec 22",
+  "Omarion Miller": "Arizona State, transfer portal, Dec 21"
  }
 }

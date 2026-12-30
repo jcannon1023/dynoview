@@ -1,35 +1,53 @@
 name: Update league data
 
+# GitHub starts scheduled runs late and skips many of them (in practice 4-5 a day), so each run stays on
+# and refreshes every 30 minutes for about 5.5 hours. A run that comes due meanwhile waits its turn and takes over.
 on:
   schedule:
-    - cron: "17,47 * * * *"   # every 30 minutes, at :17 and :47
+    - cron: "17,47 * * * *"
   workflow_dispatch:        # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-data
+  group: league-data
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build both leagues from Sleeper, FantasyCalc and DynastyProcess
-        run: |
-          python build_data.py config.json data.json
-          python build_data.py fn/config.json fn/data.json
-          python make_pages.py
-      - name: Save the new data
+      - name: Refresh both leagues every 30 minutes
+        shell: bash
         run: |
           git config user.name "dynoview-bot"
           git config user.email "dynoview-bot@users.noreply.github.com"
-          git add data.json fn/data.json fn/index.html draft/index.html
-          git diff --cached --quiet && echo "No changes" && exit 0
-          git commit -m "Update league data"
-          git push
+          refresh() (
+            set -e
+            git fetch -q origin main
+            git reset -q --hard origin/main      # pick up code and prospect changes made since the last pass
+            python build_data.py config.json data.json
+            python build_data.py fn/config.json fn/data.json
+            python make_pages.py
+            git add data.json fn/data.json fn/index.html draft/index.html
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -qm "Update league data"
+            git pull -q --rebase
+            git push -q
+          )
+          set +e; rounds=12; failed=0
+          for i in $(seq 1 $rounds); do
+            start=$(date +%s)
+            refresh; rc=$?                       # one bad pass (e.g. Sleeper is down) does not end the run
+            if [ $rc -eq 0 ]; then echo "Pass $i ok"; failed=0
+            else echo "::warning::Pass $i failed"; git rebase --abort 2>/dev/null; failed=$((failed+1)); fi
+            [ $failed -ge 3 ] && echo "::error::3 passes in a row failed" && exit 1
+            [ $i -lt $rounds ] && sleep $(( 1800 - ($(date +%s) - start) > 0 ? 1800 - ($(date +%s) - start) : 1 ))
+          done
+          [ $failed -eq 0 ]

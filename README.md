@@ -5,7 +5,7 @@ League hub for The Shermonic Dynasty: team pages, contention windows, trade idea
 - `index.html` — the site (works on phones and desktop)
 - `build_data.py` — pulls Sleeper, FantasyCalc and DynastyProcess and writes `data.json`
 - `config.json` — league id, manager nicknames, age windows
-- `.github/workflows/update-data.yml` — rebuilds `data.json` every 30 minutes
+- `.github/workflows/update-data.yml` — rebuilds `data.json` every 30 minutes (each run keeps refreshing for ~5.5 hours, since GitHub skips many scheduled starts)
 
 Data: [Sleeper](https://sleeper.com) · Values: [FantasyCalc](https://www.fantasycalc.com) and [DynastyProcess](https://dynastyprocess.com)
 
