@@ -289,7 +289,7 @@ def main():
     rest = [r for r in rids if r not in draft_race["order"]]
     finish, settled = ({}, False)
     if league.get("status") in ("post_season", "complete"):
-        finish, settled = playoff_finish(lid, {r: teams[r]["now_score"] for r in rids})
+        finish, settled = playoff_finish(lid, {r: teams[r]["now_score"] for r in rids}, league["settings"])
     if finish and all(r in finish for r in rest):
         rest_order = sorted(rest, key=lambda r: -finish[r])
         basis = "playoff finish" if settled else "playoff bracket so far"
@@ -590,17 +590,26 @@ def main():
     print("wrote", path, os.path.getsize(path), "bytes;", len(out_ideas), "trade ideas;", len(hist["seasons"]), "seasons of history")
 
 
-def playoff_finish(lid, strength):
+def playoff_finish(lid, strength, cfg):
     """({roster_id: place}, settled) from the winners bracket (1 = champion).
 
-    Finished games count as played; for the rest, the stronger team is projected to win. So a team that
+    Sleeper can take a day or more to advance the bracket after a week is scored, so games from a fully
+    scored week are decided from the scores. Finished games count as played; for the rest, the stronger team is projected to win. So a team that
     lost in round 1 can only land in the 5th-place game, however good its roster is.
     settled is True once every placement game has a real result."""
     try:
         wb = sl(f"/league/{lid}/winners_bracket") or []
     except Exception:
         return {}, False
-    place, res, settled = {}, {}, True
+    place, res, settled, pts = {}, {}, True, {}
+    def scores(rnd):
+        """{roster_id: points} for that playoff round, only once Sleeper has finished scoring the week."""
+        wk = (cfg.get("playoff_week_start") or 15) + rnd - 1
+        if cfg.get("playoff_round_type") or wk > (cfg.get("last_scored_leg") or 0): return {}  # one-week rounds only
+        if wk not in pts:
+            try: pts[wk] = {x["roster_id"]: x.get("points") or 0 for x in sl(f"/league/{lid}/matchups/{wk}") or []}
+            except Exception: pts[wk] = {}
+        return pts[wk]
     for m in sorted(wb, key=lambda m: (m["r"], m["m"])):
         def side(k):
             if m.get(k): return m[k]
@@ -611,8 +620,11 @@ def playoff_finish(lid, strength):
         if not (w and l):
             t1, t2 = side("t1"), side("t2")
             if not (t1 and t2): return {}, False
-            w, l = (t1, t2) if strength.get(t1, 0) >= strength.get(t2, 0) else (t2, t1)
-            if m.get("p"): settled = False
+            sc = scores(m["r"])
+            played = t1 in sc and t2 in sc and sc[t1] != sc[t2]
+            by = sc if played else strength
+            w, l = (t1, t2) if by.get(t1, 0) >= by.get(t2, 0) else (t2, t1)
+            if m.get("p") and not played: settled = False
         res[m["m"]] = {"w": w, "l": l}
         if m.get("p"):
             place[w] = m["p"]; place[l] = m["p"] + 1
